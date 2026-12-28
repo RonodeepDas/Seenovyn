@@ -5,7 +5,7 @@ A responsive public website for Seenovyn's creative technology and AI solutions 
 ## Requirements
 
 - Node.js 20.11 or newer
-- PostgreSQL 16 (or a compatible supported PostgreSQL release)
+- PostgreSQL 16 (or a compatible supported PostgreSQL release); deployment uses Neon PostgreSQL
 - npm
 
 ## Local development
@@ -39,7 +39,7 @@ Useful checks: `npm run typecheck`, `npm run lint`, `npm test`, and `npm run bui
 - Central brand, services, and portfolio concepts: `src/lib`
 - Validation, submission, rate limiting, and database access: `src/lib/enquiries` and `src/lib/db`
 - PostgreSQL migration: `drizzle/0000_initial.sql`
-- Render Blueprint: `render.yaml`
+- Render Free Blueprint with Neon PostgreSQL: `render.yaml`
 
 See [TECHNICAL_ARCHITECTURE.md](./TECHNICAL_ARCHITECTURE.md), [DATABASE_SCHEMA.md](./DATABASE_SCHEMA.md), [DATABASE_MANAGEMENT.md](./DATABASE_MANAGEMENT.md), and [RENDER_DEPLOYMENT.md](./RENDER_DEPLOYMENT.md).
 
@@ -49,4 +49,4 @@ The Portfolio page contains clearly labelled capability concepts only. It does n
 
 ## Deployment status
 
-The Render Blueprint and production configuration are present, but no Render account, domain, database, or production deployment has been provisioned from this workspace. Follow [RENDER_DEPLOYMENT.md](./RENDER_DEPLOYMENT.md) before launch. Run the build and security checks in an isolated environment before production.
+The free-tier Render Blueprint and Neon setup instructions are present, but the Neon project, Render Blueprint, and production deployment have not been provisioned. Follow [RENDER_DEPLOYMENT.md](./RENDER_DEPLOYMENT.md) before launch. Free tiers have cold starts, usage limits, and no production SLA; run the build and security checks in an isolated environment before handling real enquiries.

@@ -11,7 +11,7 @@
 
 ## Environment
 
-- `DATABASE_URL`: private PostgreSQL connection string, server-only.
+- `DATABASE_URL`: Neon PostgreSQL connection URL with TLS, server-only; enter it directly in Render's Blueprint secret prompt.
 - `APP_ORIGIN`: exact canonical public origin (`https://...` in production); used for metadata and origin checks.
 - `RATE_LIMIT_SECRET`: at least 32 random bytes, stored as a Render secret.
 - `NODE_ENV=production`.
@@ -21,15 +21,15 @@ Never use a client-prefixed environment variable for any secret.
 ## Build and run
 
 - Install: `npm install`
-- Migrate: `npm run db:migrate`
+- Migrate: `npm run db:migrate` (runs during the Render build in the free-tier configuration)
 - Production build: `npm run build`
 - Start: `npm start`
 - Readiness: `GET /api/health` checks database connectivity and returns no data.
 
-`render.yaml` declares the service and runs migrations before deploy. Production deployment has not yet been provisioned; it requires the owner's Render account and repository connection.
+`render.yaml` configures a Render Free web service and prompts for a separately created Neon database URL. Create Neon first, select Singapore, and keep its URL out of chat and source control. The free Render and Neon plans have cold starts, usage limits, and no production SLA; Render Free Postgres is not used because it expires after 30 days.
 
 ## HTTPS, logs, and checks
 
 Render provides the public service endpoint and managed TLS. Configure any custom domain and update `APP_ORIGIN`, then verify redirects, HSTS, CSP, and `/api/health`. Review service logs for errors only; the application intentionally does not log enquiry values.
 
-Use the Render dashboard and database provider controls for backup status and recovery. See [DATABASE_MANAGEMENT.md](./DATABASE_MANAGEMENT.md).
+Use the Render dashboard and Neon Console for service status and database recovery. Neon Free provides limited point-in-time recovery; export independent encrypted backups regularly. See [DATABASE_MANAGEMENT.md](./DATABASE_MANAGEMENT.md).

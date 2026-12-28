@@ -1,46 +1,45 @@
 # Render deployment
 
-## Blueprint
+## Free-tier architecture
 
-`render.yaml` declares:
+`render.yaml` configures one Render Free web service. PostgreSQL is hosted separately on Neon Free because Render Free PostgreSQL expires 30 days after creation and is deleted after a further 14-day upgrade grace period.
 
-- A Node web service named `seenovyn-site`.
-- A PostgreSQL database in the same Singapore region.
-- A paid web plan so Render can run the configured pre-deploy migration command.
-- Internal database connection via `fromDatabase`.
-- `ipAllowList: []` on PostgreSQL to deny external IP connections.
-- Build, pre-deploy migration, start command, generated rate-limit secret, exact app origin, and `/api/health` health check.
+Free plans are for previews, hobby projects, and small experiments, not production workloads. Render Free web services sleep after 15 minutes without inbound traffic and may take about a minute to wake. Render can suspend a service if it generates unusually high external traffic. Neon Free currently includes 1 GB of PostgreSQL storage, 100 compute-hours, and 5 GB of monthly network transfer per project; compute scales to zero after inactivity. Neither provider supplies a production uptime SLA on these free plans.
 
-Render's Blueprint reference documents an empty Postgres `ipAllowList` as no IP allowlist entries. Same-region services connect over the private network. Do not add a public CIDR merely to simplify administration.
+Neon Free uses a TLS-authenticated public database endpoint, not Render private networking or a database IP allowlist. Keep the connection URL secret, retain TLS verification, and do not expose it to browser code. Do not use this setup for real client enquiries if the free-tier availability, network, or recovery limitations are unacceptable; use a paid plan with private networking and managed backups instead.
 
-## Setup
+## Create and configure the resources
 
-1. Commit and push the website and `render.yaml` to the repository provider.
-2. In Render, create a Blueprint instance for the repository and review all proposed resources, plan, and region before applying.
-3. Confirm the PostgreSQL database has no external IP allowlist entries in the Render Dashboard.
-4. Confirm `DATABASE_URL`, `RATE_LIMIT_SECRET`, and `APP_ORIGIN` are set in the web service environment. `DATABASE_URL` is linked from the database and is not exposed to the browser.
-5. Confirm `APP_ORIGIN` matches the actual service URL; update it for a custom domain.
-6. Allow the pre-deploy command `npm run db:migrate` to finish, then verify the deploy and `GET /api/health`.
-7. Run a real form submission only after the deployment is private/configured and a test enquiry can be removed under the owner's retention procedure.
+1. Create a Neon project on the Free plan and choose the Singapore region (`aws-ap-southeast-1`) to match the Render service. A project's region cannot be changed later.
+2. In Neon, copy the direct PostgreSQL connection URL with TLS enabled. Do not paste it into chat, source control, or a ticket.
+3. In Render, create a Blueprint instance from this repository's `main` branch and review the Free web service configuration.
+4. When prompted for the `DATABASE_URL` Blueprint variable, paste the Neon URL directly into Render's secret input. The Blueprint marks it `sync: false` so it is not stored in this repository or overwritten by later Blueprint syncs.
+5. Confirm `RATE_LIMIT_SECRET` is generated and `APP_ORIGIN` matches the actual service URL. Update `APP_ORIGIN` if Render assigns a different URL or a custom domain is configured.
+6. Apply the Blueprint. The build command runs `npm run db:migrate` before `npm run build`, because the Free web plan does not use the paid pre-deploy workflow.
+7. Verify the deploy and `GET /api/health`. Then test one enquiry only after deciding the retention process and confirming that free-tier data availability is acceptable.
 
-Blueprint provisioning, deployment, and database backups require owner access; they have not been performed from this workspace.
+Neon account/project creation, Blueprint provisioning, deployment, and production checks still require owner action. Never send the database URL to the assistant; enter it only in Neon/Render or a protected local secret store.
 
 ## Release behavior
 
-- Build: `npm install --no-audit --no-fund && npm run build`
-- Pre-deploy: `npm run db:migrate`
+- Build and migration: `npm install --no-audit --no-fund && npm run db:migrate && npm run build`
 - Start: `npm start`
 - Health: `/api/health`
 
-Keep migrations backward compatible with the currently deployed application. Do not delete or rename enquiry columns in a routine release.
+Migrations run during the build, before the new application version is ready. Keep them backward-compatible and additive; do not delete or rename enquiry columns in a routine release. A failed build can leave an additive migration applied while the previous app version remains active.
 
 ## Database administration
 
-Use the authenticated Render CLI `render psql DATABASE_ID` command for inspection and CSV export; it does not require enabling public database access. For an external GUI client, create a temporary allowlist entry for one trusted fixed IP, require TLS, and remove that entry immediately after use. See [DATABASE_MANAGEMENT.md](./DATABASE_MANAGEMENT.md).
+Use Neon Console's SQL Editor or `psql` with a protected Neon connection URL for inspection and export. See [DATABASE_MANAGEMENT.md](./DATABASE_MANAGEMENT.md) for read-only queries and recovery limits.
 
 ## Render source references
 
 - [Blueprint YAML reference](https://render.com/docs/blueprint-spec)
-- [PostgreSQL create and connect](https://render.com/docs/postgresql-creating-connecting)
-- [PostgreSQL backups](https://render.com/docs/postgresql-backups)
-- [Render CLI and `psql`](https://render.com/docs/cli)
+- [Render free instance limitations](https://render.com/docs/free)
+- [Render regions](https://render.com/docs/regions)
+
+## Neon source references
+
+- [Neon plans and Free quotas](https://neon.com/docs/introduction/plans)
+- [Neon regions](https://neon.com/docs/introduction/regions)
+- [Neon backups and recovery](https://neon.com/docs/postgres/backup-restore/backups)

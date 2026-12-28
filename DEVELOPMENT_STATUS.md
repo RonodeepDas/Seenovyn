@@ -9,14 +9,14 @@
 - Conditional four-step enquiry wizard with review, server validation, error retention, and unique reference response.
 - PostgreSQL tables and migration, JSONB service data, idempotency, indexes, timestamps, and status default.
 - Database-backed rate limit, honeypot, same-origin check, body limit, CSP nonce, and security headers.
-- Render Blueprint, database management guide, deployment and security documentation.
+- Free-tier Render Blueprint using an external Neon PostgreSQL database, with deployment, database-management, and security documentation.
 
 ## Not yet verified or provisioned
 
 - Dependencies have not been installed and no `package-lock.json` is present.
 - Typecheck, lint, tests, production build, and browser/mobile review have not been run.
 - PostgreSQL migration and real persistence have not been tested against a database.
-- Render resources/domain have not been provisioned or deployed.
+- Neon project and Render resources/domain have not been provisioned or deployed.
 - Production proxy headers and security headers have not been observed from a live deployment.
 - Owner must decide the enquiry retention period/contact process before launch.
 

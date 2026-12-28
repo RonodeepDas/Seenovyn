@@ -2,10 +2,9 @@ services:
   - type: web
     name: seenovyn-site
     runtime: node
-    plan: 0.5c-512mb
+    plan: free
     region: singapore
-    buildCommand: npm install --no-audit --no-fund && npm run build
-    preDeployCommand: npm run db:migrate
+    buildCommand: npm install --no-audit --no-fund && npm run db:migrate && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     autoDeployTrigger: commit
@@ -15,19 +14,8 @@ services:
       - key: NEXT_TELEMETRY_DISABLED
         value: "1"
       - key: DATABASE_URL
-        fromDatabase:
-          name: seenovyn-postgres
-          property: connectionString
+        sync: false
       - key: RATE_LIMIT_SECRET
         generateValue: true
       - key: APP_ORIGIN
         value: https://seenovyn-site.onrender.com
-
-databases:
-  - name: seenovyn-postgres
-    plan: 0.1c-256mb
-    region: singapore
-    databaseName: seenovyn
-    user: seenovyn_app
-    postgresMajorVersion: "16"
-    ipAllowList: []

@@ -6,7 +6,7 @@
 - Drizzle ORM with the `postgres` PostgreSQL driver
 - Zod for server-authoritative request validation
 - `next-themes` for system-aware, persisted theme selection
-- Render web service and Render PostgreSQL via internal connection string
+- Render Free web service and Neon PostgreSQL via a server-only TLS connection URL
 
 ## Boundaries
 
@@ -26,7 +26,7 @@ The browser posts one JSON submission to `/api/enquiries`. The route verifies or
 
 ## Database operation
 
-`DATABASE_URL` is server-only. Render's Blueprint links it to the database connection string; `ipAllowList: []` disables external IP entries. Use the internal URL from a same-region Render service. Migrations run using `npm run db:migrate` as a pre-deploy command. Database client creation is lazy so static page rendering does not require a live connection.
+`DATABASE_URL` is server-only and is entered as a secret during initial Render Blueprint setup. The selected Neon Free endpoint is TLS-authenticated over the public network; the Free plan does not provide private networking or an IP allowlist. Migrations run as part of the Render build because the Free web plan does not use the paid pre-deploy workflow. Database client creation is lazy so static page rendering does not require a live connection.
 
 ## Portability
 

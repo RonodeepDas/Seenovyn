@@ -23,7 +23,7 @@ export default function PrivacyPage() {
 
       <h2>Why it is used</h2>
       <p>
-        The information is used to understand and respond to your project enquiry. It is stored in the website’s PostgreSQL database. The public website does not expose enquiry records or provide an enquiry search endpoint.
+        The information is used to understand and respond to your project enquiry. It is stored in a PostgreSQL database hosted by Neon for the current deployment configuration; the public website is hosted by Render. The database connection uses TLS, and its URL is kept server-side. The public website does not expose enquiry records or provide an enquiry search endpoint.
       </p>
 
       <h2>Abuse prevention and site preferences</h2>
@@ -34,6 +34,9 @@ export default function PrivacyPage() {
       <h2>Retention and access</h2>
       <p>
         Enquiry records are retained while they are needed to respond and maintain relevant business records. The database does not currently enforce an automatic deletion schedule; the site owner should review records and establish a retention period appropriate to the business. Database credentials must remain private and database access should be limited to authorized people and services.
+      </p>
+      <p>
+        The free hosting plans have usage and availability limits and are not production-grade services. The database is accessed over the public network using TLS and database credentials; its selected region determines where enquiry records are stored. The site owner should review Render’s and Neon’s terms and current privacy information before accepting real enquiries.
       </p>
 
       <h2>External websites</h2>
