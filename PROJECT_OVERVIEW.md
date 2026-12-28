@@ -27,4 +27,4 @@ Central configuration is in `src/lib/brand.ts`, `src/lib/services.ts`, and `src/
 
 ## Data and deployment
 
-The `enquiries` and `enquiry_rate_limits` tables are managed with Drizzle migrations. `render.yaml` describes a Render Free web service that connects over TLS to a separately provisioned Neon PostgreSQL database. The free database is not on Render's private network. Provisioning and a production build still require owner setup and validation.
+The `enquiries` and `enquiry_rate_limits` tables are managed with Drizzle migrations. `render.yaml` describes a Render Free web service that connects over TLS to a separately provisioned Neon PostgreSQL database. The Render web service exists, but its current build cannot run migrations until the owner sets the Neon connection URL as the `DATABASE_URL` secret. The free database is not on Render's private network.

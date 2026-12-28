@@ -10,27 +10,26 @@ A responsive public website for Seenovyn's creative technology and AI solutions 
 
 ## Local development
 
-1. Copy `.env.example` to `.env.local`.
-2. Set `DATABASE_URL`, `APP_ORIGIN=http://localhost:3000`, and a random `RATE_LIMIT_SECRET` of at least 32 bytes.
-3. Install dependencies and create a lockfile:
+Run these commands from PowerShell in the project directory:
 
-   ```powershell
-   npm install
-   ```
+```powershell
+Copy-Item .env.example .env.local
+notepad .env.local
+npm ci
+```
 
-4. Apply the schema:
+In `.env.local`, set `APP_ORIGIN=http://localhost:3000`, replace the sample `DATABASE_URL` with a reachable PostgreSQL connection, and replace the sample `RATE_LIMIT_SECRET` with at least 32 random bytes. Keep this file local; it is ignored by Git.
 
-   ```powershell
-   npm run db:migrate
-   ```
+For full enquiry functionality, start a PostgreSQL 16-compatible database first, then apply the schema and start Next.js:
 
-5. Start the site:
+```powershell
+npm run db:migrate
+npm run dev
+```
 
-   ```powershell
-   npm run dev
-   ```
+Open [http://localhost:3000](http://localhost:3000). Keep the terminal running while you use the site. Without a working database URL, the public pages may load, but health checks and enquiry submission will fail.
 
-Useful checks: `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`.
+`package-lock.json` is committed so local and Render installs use the same dependency versions. If you intentionally change dependencies, run `npm install` and commit the updated manifest and lockfile. Useful checks: `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build`.
 
 ## Architecture
 
@@ -49,4 +48,4 @@ The Portfolio page contains clearly labelled capability concepts only. It does n
 
 ## Deployment status
 
-The free-tier Render Blueprint and Neon setup instructions are present, but the Neon project, Render Blueprint, and production deployment have not been provisioned. Follow [RENDER_DEPLOYMENT.md](./RENDER_DEPLOYMENT.md) before launch. Free tiers have cold starts, usage limits, and no production SLA; run the build and security checks in an isolated environment before handling real enquiries.
+The Render Free web service is provisioned, but its latest build is blocked because `DATABASE_URL` has not been set in the service environment. The Neon project/connection is not configured there yet. Follow [RENDER_DEPLOYMENT.md](./RENDER_DEPLOYMENT.md) to add the secret and redeploy. Free tiers have cold starts, usage limits, and no production SLA; run the build and security checks in an isolated environment before handling real enquiries.

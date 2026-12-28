@@ -20,7 +20,7 @@ Never use a client-prefixed environment variable for any secret.
 
 ## Build and run
 
-- Install: `npm install`
+- Install from the committed lockfile: `npm ci`
 - Migrate: `npm run db:migrate` (runs during the Render build in the free-tier configuration)
 - Production build: `npm run build`
 - Start: `npm start`

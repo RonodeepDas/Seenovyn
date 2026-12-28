@@ -12,17 +12,21 @@ Neon Free uses a TLS-authenticated public database endpoint, not Render private 
 
 1. Create a Neon project on the Free plan and choose the Singapore region (`aws-ap-southeast-1`) to match the Render service. A project's region cannot be changed later.
 2. In Neon, copy the direct PostgreSQL connection URL with TLS enabled. Do not paste it into chat, source control, or a ticket.
-3. In Render, create a Blueprint instance from this repository's `main` branch and review the Free web service configuration.
-4. When prompted for the `DATABASE_URL` Blueprint variable, paste the Neon URL directly into Render's secret input. The Blueprint marks it `sync: false` so it is not stored in this repository or overwritten by later Blueprint syncs.
+3. In Render, create a Blueprint instance from this repository's `main` branch if one does not already exist. Review the Free web service configuration.
+4. Set `DATABASE_URL` to the Neon URL. For a new Blueprint, Render prompts for this `sync: false` variable during setup. For an existing Blueprint like Seenovyn, add it manually in the `seenovyn-site` service's **Environment** settings; Blueprint sync does not populate a newly added `sync: false` variable on an existing service. Enter the URL directly in Render's protected environment editor and save it without copying it into the repository.
 5. Confirm `RATE_LIMIT_SECRET` is generated and `APP_ORIGIN` matches the actual service URL. Update `APP_ORIGIN` if Render assigns a different URL or a custom domain is configured.
-6. Apply the Blueprint. The build command runs `npm run db:migrate` before `npm run build`, because the Free web plan does not use the paid pre-deploy workflow.
+6. Apply/sync the Blueprint if needed, then deploy the latest commit. The build command runs `npm run db:migrate` before `npm run build`, because the Free web plan does not use the paid pre-deploy workflow.
 7. Verify the deploy and `GET /api/health`. Then test one enquiry only after deciding the retention process and confirming that free-tier data availability is acceptable.
 
-Neon account/project creation, Blueprint provisioning, deployment, and production checks still require owner action. Never send the database URL to the assistant; enter it only in Neon/Render or a protected local secret store.
+Neon account/project creation, setting the `DATABASE_URL` secret, successful deployment, and production checks still require owner action. Never send the database URL to the assistant; enter it only in Neon/Render or a protected local secret store.
+
+## Troubleshooting
+
+If the build reports `DATABASE_URL is required to run database migrations.`, the Render service does not have the Neon connection URL configured. Add `DATABASE_URL` in the existing `seenovyn-site` service's Environment settings, keep it private, and redeploy. Do not work around this by skipping migrations or supplying a placeholder: the database-backed health check and enquiry form require PostgreSQL.
 
 ## Release behavior
 
-- Build and migration: `npm install --no-audit --no-fund && npm run db:migrate && npm run build`
+- Build and migration: `npm ci --no-audit --no-fund && npm run db:migrate && npm run build`
 - Start: `npm start`
 - Health: `/api/health`
 

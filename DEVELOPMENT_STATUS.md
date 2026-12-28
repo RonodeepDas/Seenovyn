@@ -13,10 +13,10 @@
 
 ## Not yet verified or provisioned
 
-- Dependencies have not been installed and no `package-lock.json` is present.
+- A `package-lock.json` is committed for reproducible installs.
 - Typecheck, lint, tests, production build, and browser/mobile review have not been run.
 - PostgreSQL migration and real persistence have not been tested against a database.
-- Neon project and Render resources/domain have not been provisioned or deployed.
+- The Render Free web service exists, but its latest deployment fails because `DATABASE_URL` is not set. The Neon connection is not configured in Render.
 - Production proxy headers and security headers have not been observed from a live deployment.
 - Owner must decide the enquiry retention period/contact process before launch.
 
