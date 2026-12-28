@@ -26,6 +26,8 @@ Neon account/project creation, Blueprint provisioning, deployment, and productio
 - Start: `npm start`
 - Health: `/api/health`
 
+`drizzle-kit` is a production dependency because Render installs production dependencies for this build, and the migration command runs before the application build.
+
 Migrations run during the build, before the new application version is ready. Keep them backward-compatible and additive; do not delete or rename enquiry columns in a routine release. A failed build can leave an additive migration applied while the previous app version remains active.
 
 ## Database administration
