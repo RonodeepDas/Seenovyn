@@ -1,0 +1,11 @@
+.next/
+node_modules/
+out/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+drizzle/meta/_journal.json.tmp
+.vercel/
+.render/
