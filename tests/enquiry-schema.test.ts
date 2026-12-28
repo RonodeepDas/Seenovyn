@@ -26,6 +26,21 @@ test("normalizes email and permits optional fields to be omitted", () => {
   assert.deepEqual(result.data.referenceLinks, []);
 });
 
+test("rejects required text shorter than its trimmed minimum", () => {
+  for (const [field, value] of [
+    ["fullName", " A "],
+    ["projectDescription", "Too short."],
+    ["expectedOutcome", "Brief"],
+  ] as const) {
+    const result = enquirySchema.safeParse({ ...validEnquiry, [field]: value });
+
+    assert.equal(result.success, false);
+    if (!result.success) {
+      assert.ok(result.error.issues.some((issue) => issue.path[0] === field));
+    }
+  }
+});
+
 test("treats blank optional values as omitted", () => {
   const result = enquirySchema.safeParse({
     ...validEnquiry,

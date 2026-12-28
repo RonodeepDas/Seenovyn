@@ -7,6 +7,7 @@
 - Made Drizzle Kit a production dependency so Render can run migrations when dev dependencies are omitted.
 - Added explicit Windows localhost setup steps and guidance for setting `DATABASE_URL` on an existing Render Blueprint.
 - Added the npm lockfile and switched Render builds to `npm ci` for reproducible dependency installs.
+- Fixed enquiry schema initialization by applying minimum text lengths before control-character refinements.
 
 ## 1.0.0 — 2026-12-29
 

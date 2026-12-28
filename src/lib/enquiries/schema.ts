@@ -1,9 +1,10 @@
 import { z } from "zod";
 
-const cleanText = (max: number) =>
+const cleanText = (max: number, min = 0) =>
   z
     .string()
     .trim()
+    .min(min)
     .max(max)
     .refine((value) => !/[\u0000-\u001f\u007f]/.test(value), "Remove control characters.");
 
@@ -25,7 +26,7 @@ const referenceUrl = z
 
 const common = {
   idempotencyKey: z.string().uuid(),
-  fullName: cleanText(120).min(2),
+  fullName: cleanText(120, 2),
   email: z.string().trim().email().max(320).transform((value) => value.toLowerCase()),
   phone: optionalText(40).refine(
     (value) => value === undefined || /^\+?[0-9\s().-]{7,40}$/.test(value),
@@ -33,8 +34,8 @@ const common = {
   ),
   businessName: optionalText(160),
   clientType: z.enum(["individual", "creator", "business", "startup", "other"]),
-  projectDescription: cleanText(5000).min(20),
-  expectedOutcome: cleanText(2000).min(8),
+  projectDescription: cleanText(5000, 20),
+  expectedOutcome: cleanText(2000, 8),
   budgetRange: z
     .enum(["under-500", "500-1500", "1500-5000", "5000-plus", "not-sure"])
     .optional()
@@ -87,7 +88,7 @@ export const enquirySchema = z.discriminatedUnion("serviceCategory", [
     serviceCategory: z.literal("business-automation"),
     serviceDetails: z
       .object({
-        processToImprove: cleanText(1000).min(10),
+        processToImprove: cleanText(1000, 10),
         currentTools: optionalText(500),
       })
       .strict(),
@@ -97,7 +98,7 @@ export const enquirySchema = z.discriminatedUnion("serviceCategory", [
     serviceCategory: z.literal("custom-project"),
     serviceDetails: z
       .object({
-        projectFocus: cleanText(1000).min(10),
+        projectFocus: cleanText(1000, 10),
       })
       .strict(),
   }),
